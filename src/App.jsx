@@ -281,6 +281,12 @@ function App() {
           >
             <span>✓</span> A11y &amp; W3C Checker
           </span>
+          <span 
+            className={`nav-link ${currentView === 'instructor' ? 'active' : ''}`}
+            onClick={() => setCurrentView('instructor')}
+          >
+            <span>🔑</span> Instructor Resources
+          </span>
 
           <div className="sidebar-nav-title">12 Session Curriculum</div>
           {sessionsData.map((session, idx) => (
@@ -896,6 +902,107 @@ function App() {
                 <div className="outcome-banner">
                   💡 <strong>Instructor Tip:</strong> In Session 11, students run their files through automated checkers (such as the official W3C Validator and Google Chrome DevTools Elements selector) to identify warning lines and resolve overrides. Use this helper tab as a checklist criteria panel.
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* ==============================================================================
+             INSTRUCTOR RESOURCES DOWNLOADS PANEL
+             ============================================================================== */}
+          {currentView === 'instructor' && (
+            <div className="capstone-container">
+              <div className="glass-card dashboard-welcome" style={{ background: 'linear-gradient(135deg, rgba(13, 148, 136, 0.05), rgba(99, 102, 241, 0.05))', borderColor: 'var(--border-glow)' }}>
+                <span className="welcome-badge" style={{ backgroundColor: 'rgba(20, 184, 166, 0.08)', color: 'var(--color-teal-glow)' }}>
+                  🔑 Portal Level: Instructor Only
+                </span>
+                <h1 className="section-title">Instructor Resources &amp; Downloads</h1>
+                <p className="section-subtitle" style={{ marginBottom: '16px' }}>
+                  Access premium compiled curriculum documents, lesson slides guides, training manuals, and W3C code handouts.
+                </p>
+                <p style={{ color: 'var(--text-secondary)', maxWidth: '800px', fontSize: '0.92rem' }}>
+                  These compiled static resources serve as the official physical files for delivery in classrooms. Click any card to download the Microsoft Word or PowerPoint templates directly to your system.
+                </p>
+              </div>
+
+              <h2 className="card-title">📖 Main Curriculum &amp; Presentation Resources</h2>
+              <div className="dashboard-grid" style={{ marginBottom: '24px' }}>
+                <div className="glass-card resource-card">
+                  <span style={{ fontSize: '2.5rem' }}>📄</span>
+                  <h3 style={{ color: 'var(--text-primary)', margin: '12px 0 6px 0', fontSize: '1.1rem' }}>Consolidated Curriculum Guide</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
+                    The complete curriculum roadmap containing outcomes matrices, timetable breakdowns, and course specs.
+                  </p>
+                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Curriculum.docx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
+                    📥 Download DOCX
+                  </a>
+                </div>
+
+                <div className="glass-card resource-card">
+                  <span style={{ fontSize: '2.5rem' }}>📊</span>
+                  <h3 style={{ color: 'var(--text-primary)', margin: '12px 0 6px 0', fontSize: '1.1rem' }}>Curriculum Presentation Slides</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
+                    The program presentation guide containing slides representing weekly focus areas and grading metrics.
+                  </p>
+                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Presentation.pptx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
+                    📥 Download PPTX
+                  </a>
+                </div>
+
+                <div className="glass-card resource-card">
+                  <span style={{ fontSize: '2.5rem' }}>📘</span>
+                  <h3 style={{ color: 'var(--text-primary)', margin: '12px 0 6px 0', fontSize: '1.1rem' }}>Instructor Training Manual</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
+                    Detailed session-by-session handbook containing scripts, objectives, code-alongs, and lab answers.
+                  </p>
+                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Training_Manual.docx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
+                    📥 Download DOCX
+                  </a>
+                </div>
+              </div>
+
+              <h2 className="card-title">📅 12 Session Presentation Slides (PowerPoint PPTX)</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+                {sessionsData.map((s, idx) => {
+                  const sNumStr = String(idx + 1).padStart(2, '0');
+                  const actualFilename = idx >= 5 && idx <= 8 ? `Session_${idx + 1}_Slides.pptx` : `Session_${sNumStr}_Slides.pptx`;
+                  return (
+                    <div key={idx} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '16px' }}>
+                      <div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--color-teal-glow)', fontWeight: 'bold' }}>Session {idx + 1}</div>
+                        <h4 style={{ fontSize: '0.9rem', margin: '6px 0 12px 0', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {s.title}
+                        </h4>
+                      </div>
+                      <a href={`/curriculum_docx/${actualFilename}`} download className="btn btn-secondary" style={{ display: 'inline-block', fontSize: '0.8rem', padding: '6px 12px', textAlign: 'center', width: '100%' }}>
+                        📥 Slides PPTX
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <h2 className="card-title">📂 Separate Syllabus Chapters (Microsoft Word DOCX)</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                {[
+                  { name: "01 Program Overview", file: "01_program_overview.docx", desc: "Duration, level, pedagogical principles, technical workspace setup." },
+                  { name: "02 Learning Outcomes", file: "02_learning_outcomes.docx", desc: "Four pillars of cognitive, HTML, CSS, and engineering skills." },
+                  { name: "03 Weekly Breakdown", file: "03_weekly_breakdown.docx", desc: "Grid schedule structure of weekly project focuses." },
+                  { name: "04 Teaching Methodology", file: "04_teaching_methodology.docx", desc: "Timing constraints, code-alongs, speed-learners debuggers." },
+                  { name: "05 Session-by-Session", file: "05_session_details.docx", desc: "Complete 12 lesson syllabuses including lab solutions." },
+                  { name: "06 Capstone Blueprint", file: "06_final_projects.docx", desc: "Blueprints for portfolio and bakery tracks." },
+                  { name: "07 Assessment Rubric", file: "07_assessment_framework.docx", desc: "Weighted metrics, participation grids, grading guidelines." },
+                  { name: "08 Instructor Resources", file: "08_instructor_resources.docx", desc: "Troubleshooting cheatsheets, games, guidelines." }
+                ].map((item, idx) => (
+                  <div key={idx} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '16px' }}>
+                    <div>
+                      <h4 style={{ fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '6px' }}>{item.name}</h4>
+                      <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.4' }}>{item.desc}</p>
+                    </div>
+                    <a href={`/curriculum_docx/${item.file}`} download className="btn btn-secondary" style={{ display: 'inline-block', fontSize: '0.8rem', padding: '6px 12px', textAlign: 'center', width: '100%' }}>
+                      📥 Download Chapter
+                    </a>
+                  </div>
+                ))}
               </div>
             </div>
           )}
