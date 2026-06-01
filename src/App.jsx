@@ -18,9 +18,8 @@ function App() {
   const [previewFile, setPreviewFile] = useState(null);
   
   const getPublicUrl = (filename) => {
-    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const base = isLocal ? 'https://edgestridesweb.netlify.app' : window.location.origin;
-    return `${base}/curriculum_docx/${filename}`;
+    const pdfFilename = filename.replace(/\.(docx|pptx)$/, '.pdf');
+    return `/curriculum_docx/${pdfFilename}`;
   };
 
   // 3. Code Playground States
@@ -1109,7 +1108,7 @@ function App() {
               <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span>👁️</span> Previewing: {previewFile.name}
               </h3>
-              <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '4px' }}>Loading document inside high-fidelity Microsoft Web Viewer...</p>
+              <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '4px' }}>Loading document inside high-fidelity native PDF viewer...</p>
             </div>
             <div style={{ display: 'flex', gap: '12px' }}>
               <a 
@@ -1138,7 +1137,7 @@ function App() {
           }}>
             <iframe
               title="Document Live Preview"
-              src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(previewFile.url)}`}
+              src={previewFile.url}
               width="100%"
               height="100%"
               style={{ border: 'none' }}
