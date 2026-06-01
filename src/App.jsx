@@ -15,6 +15,13 @@ function App() {
   const [revealedChallenges, setRevealedChallenges] = useState({}); // e.g. { 0: true }
   const [activeCapstoneTrack, setActiveCapstoneTrack] = useState('portfolio'); // 'portfolio', 'business'
   const [activeCapstoneFileIdx, setActiveCapstoneFileIdx] = useState(0);
+  const [previewFile, setPreviewFile] = useState(null);
+  
+  const getPublicUrl = (filename) => {
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const base = isLocal ? 'https://edgestridesweb.netlify.app' : window.location.origin;
+    return `${base}/curriculum_docx/${filename}`;
+  };
 
   // 3. Code Playground States
   const [playgroundCode, setPlaygroundCode] = useState('');
@@ -932,9 +939,23 @@ function App() {
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
                     The complete curriculum roadmap containing outcomes matrices, timetable breakdowns, and course specs.
                   </p>
-                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Curriculum.docx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
-                    📥 Download DOCX
-                  </a>
+                  <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+                    <button 
+                      onClick={() => setPreviewFile({ name: "Consolidated Curriculum Guide", url: getPublicUrl("EdgeStrides_Web_Design_Curriculum.docx"), downloadUrl: "/curriculum_docx/EdgeStrides_Web_Design_Curriculum.docx" })}
+                      className="btn btn-primary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem' }}
+                    >
+                      👁️ View
+                    </button>
+                    <a 
+                      href="/curriculum_docx/EdgeStrides_Web_Design_Curriculum.docx" 
+                      download 
+                      className="btn btn-secondary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      📥 Download
+                    </a>
+                  </div>
                 </div>
 
                 <div className="glass-card resource-card">
@@ -943,9 +964,23 @@ function App() {
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
                     The program presentation guide containing slides representing weekly focus areas and grading metrics.
                   </p>
-                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Presentation.pptx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
-                    📥 Download PPTX
-                  </a>
+                  <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+                    <button 
+                      onClick={() => setPreviewFile({ name: "Curriculum Presentation Slides", url: getPublicUrl("EdgeStrides_Web_Design_Presentation.pptx"), downloadUrl: "/curriculum_docx/EdgeStrides_Web_Design_Presentation.pptx" })}
+                      className="btn btn-primary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem' }}
+                    >
+                      👁️ View
+                    </button>
+                    <a 
+                      href="/curriculum_docx/EdgeStrides_Web_Design_Presentation.pptx" 
+                      download 
+                      className="btn btn-secondary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      📥 Download
+                    </a>
+                  </div>
                 </div>
 
                 <div className="glass-card resource-card">
@@ -954,14 +989,28 @@ function App() {
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.5' }}>
                     Detailed session-by-session handbook containing scripts, objectives, code-alongs, and lab answers.
                   </p>
-                  <a href="/curriculum_docx/EdgeStrides_Web_Design_Training_Manual.docx" download className="btn btn-secondary" style={{ display: 'inline-block', width: '100%', textAlign: 'center' }}>
-                    📥 Download DOCX
-                  </a>
+                  <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+                    <button 
+                      onClick={() => setPreviewFile({ name: "Instructor Training Manual", url: getPublicUrl("EdgeStrides_Web_Design_Training_Manual.docx"), downloadUrl: "/curriculum_docx/EdgeStrides_Web_Design_Training_Manual.docx" })}
+                      className="btn btn-primary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem' }}
+                    >
+                      👁️ View
+                    </button>
+                    <a 
+                      href="/curriculum_docx/EdgeStrides_Web_Design_Training_Manual.docx" 
+                      download 
+                      className="btn btn-secondary" 
+                      style={{ flex: 1, padding: '8px 4px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      📥 Download
+                    </a>
+                  </div>
                 </div>
               </div>
 
               <h2 className="card-title">📅 12 Session Presentation Slides (PowerPoint PPTX)</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '16px', marginBottom: '24px' }}>
                 {sessionsData.map((s, idx) => {
                   const sNumStr = String(idx + 1).padStart(2, '0');
                   const actualFilename = idx >= 5 && idx <= 8 ? `Session_${idx + 1}_Slides.pptx` : `Session_${sNumStr}_Slides.pptx`;
@@ -973,9 +1022,23 @@ function App() {
                           {s.title}
                         </h4>
                       </div>
-                      <a href={`/curriculum_docx/${actualFilename}`} download className="btn btn-secondary" style={{ display: 'inline-block', fontSize: '0.8rem', padding: '6px 12px', textAlign: 'center', width: '100%' }}>
-                        📥 Slides PPTX
-                      </a>
+                      <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+                        <button 
+                          onClick={() => setPreviewFile({ name: `${s.num} Slides`, url: getPublicUrl(actualFilename), downloadUrl: `/curriculum_docx/${actualFilename}` })}
+                          className="btn btn-primary" 
+                          style={{ flex: 1, padding: '6px 4px', fontSize: '0.75rem' }}
+                        >
+                          👁️ View
+                        </button>
+                        <a 
+                          href={`/curriculum_docx/${actualFilename}`} 
+                          download 
+                          className="btn btn-secondary" 
+                          style={{ flex: 1, padding: '6px 4px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        >
+                          📥 Download
+                        </a>
+                      </div>
                     </div>
                   );
                 })}
@@ -998,9 +1061,23 @@ function App() {
                       <h4 style={{ fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '6px' }}>{item.name}</h4>
                       <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: '1.4' }}>{item.desc}</p>
                     </div>
-                    <a href={`/curriculum_docx/${item.file}`} download className="btn btn-secondary" style={{ display: 'inline-block', fontSize: '0.8rem', padding: '6px 12px', textAlign: 'center', width: '100%' }}>
-                      📥 Download Chapter
-                    </a>
+                    <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+                      <button 
+                        onClick={() => setPreviewFile({ name: item.name, url: getPublicUrl(item.file), downloadUrl: `/curriculum_docx/${item.file}` })}
+                        className="btn btn-primary" 
+                        style={{ flex: 1, padding: '6px 4px', fontSize: '0.75rem' }}
+                      >
+                        👁️ View
+                      </button>
+                      <a 
+                        href={`/curriculum_docx/${item.file}`} 
+                        download 
+                        className="btn btn-secondary" 
+                        style={{ flex: 1, padding: '6px 4px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        📥 Download
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1008,6 +1085,67 @@ function App() {
           )}
         </main>
       </div>
+
+      {/* Document/Slide Preview Iframe */}
+      {previewFile && (
+        <div style={{
+          position: 'fixed',
+          top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: 'rgba(15, 23, 42, 0.85)',
+          backdropFilter: 'blur(8px)',
+          zIndex: 9999,
+          display: 'flex',
+          flexDirection: 'column',
+          padding: '24px'
+        }}>
+          <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '16px',
+            color: 'white'
+          }}>
+            <div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>👁️</span> Previewing: {previewFile.name}
+              </h3>
+              <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '4px' }}>Loading document inside high-fidelity Microsoft Web Viewer...</p>
+            </div>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <a 
+                href={previewFile.downloadUrl} 
+                download 
+                className="btn btn-primary"
+                style={{ fontSize: '0.85rem', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
+              >
+                📥 Download File
+              </a>
+              <button 
+                className="btn btn-secondary" 
+                onClick={() => setPreviewFile(null)}
+                style={{ fontSize: '0.85rem', padding: '8px 16px', backgroundColor: 'rgba(239, 68, 68, 0.2)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.4)', cursor: 'pointer' }}
+              >
+                ❌ Close Preview
+              </button>
+            </div>
+          </div>
+          <div style={{
+            flex: 1,
+            borderRadius: '8px',
+            overflow: 'hidden',
+            backgroundColor: 'white',
+            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)'
+          }}>
+            <iframe
+              title="Document Live Preview"
+              src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(previewFile.url)}`}
+              width="100%"
+              height="100%"
+              style={{ border: 'none' }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
